@@ -3,27 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sesi 3 | Logika Bisnis Interaktif</title>
+    <title>ChargeGo | Katalog Mobil EV</title>
     <!-- Bootstrap & Fonts -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        :root {
+            --chargego-green: #198754;
+            --chargego-dark: #0f1720;
+            --chargego-soft: #eef8f2;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--chargego-soft); }
         h1, h2, h3 { font-family: 'Poppins', sans-serif; }
-        .product-card { transition: transform 0.2s; cursor: pointer; }
-        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .product-card { transition: transform 0.2s; cursor: pointer; border-color: rgba(25, 135, 84, 0.25); }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(25, 135, 84, 0.12); }
+        .brand-bg { background: linear-gradient(135deg, #0e7a45, #1faa59); }
     </style>
 </head>
 <body>
 
     <!-- NAVBAR dengan Badge Keranjang Dinamis -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark brand-bg sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#"><i class="fa-solid fa-store text-warning"></i> TokoDigital</a>
+            <a class="navbar-brand fw-bold" href="#"><i class="fa-solid fa-bolt text-light"></i> ChargeGo</a>
             <div class="d-flex align-items-center">
                 <!-- Elemen ini akan diubah isinya oleh JavaScript -->
-                <button class="btn btn-outline-warning position-relative me-3">
+                <button class="btn btn-outline-light position-relative me-3">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                         0
@@ -34,10 +40,10 @@
     </nav>
 
     <!-- HEADER / HERO -->
-    <header class="bg-primary text-white text-center py-5">
+    <header class="brand-bg text-white text-center py-5">
         <div class="container py-4">
-            <h1 class="display-4 fw-bold">Katalog Produk Otomatis</h1>
-            <p class="lead">Menggunakan JavaScript untuk render data dan menghitung total belanja.</p>
+            <h1 class="display-4 fw-bold">Katalog Mobil EV ChargeGo</h1>
+            <p class="lead">Pilih mobil listrik sederhana, lalu lihat promo otomatisnya.</p>
         </div>
     </header>
 
@@ -56,7 +62,7 @@
             <div id="katalog-container" class="row g-4">
                 <div class="col-12 text-center text-muted py-5" id="pesan-kosong">
                     <i class="fa-solid fa-box-open fa-3x mb-3"></i>
-                    <p>Klik tombol hijau di atas untuk memuat katalog via JavaScript.</p>
+                    <p>Klik tombol hijau di atas untuk memuat katalog mobil EV via JavaScript.</p>
                 </div>
             </div>
         </section>

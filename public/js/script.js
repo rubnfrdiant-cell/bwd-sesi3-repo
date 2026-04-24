@@ -5,14 +5,15 @@
 // 1. DATABASE SEMENTARA (Simulasi Array Data Produk)
 // Nanti di UAS, data ini akan diambil dari MySQL via CodeIgniter.
 const dataProduk = [
-    { id: 1, nama: "Paket Website Basic", harga: 1500000, icon: "fa-laptop-code" },
-    { id: 2, nama: "Jasa SEO Audit", harga: 800000, icon: "fa-magnifying-glass-chart" },
-    { id: 3, nama: "Manajemen Sosmed", harga: 2500000, icon: "fa-hashtag" }
+    { id: 1, nama: "ChargeGo Mini", harga: 220000000, icon: "fa-car-side" },
+    { id: 2, nama: "ChargeGo City", harga: 310000000, icon: "fa-bolt" },
+    { id: 3, nama: "ChargeGo Max", harga: 480000000, icon: "fa-car" }
 ];
 
 // STATE APLIKASI (Variabel untuk melacak status transaksi)
 let totalKeranjang = 0;
 let jumlahItem = 0;
+let voucher20Aktif = false;
 
 // MENANGKAP ELEMEN HTML (DOM Selection)
 // Ini adalah cara JavaScript mencari elemen di index.html
@@ -22,6 +23,8 @@ const displayTotal = document.getElementById('display-total');
 const badgeKeranjang = document.getElementById('cart-badge');
 const btnCheckout = document.getElementById('btn-checkout');
 const promoAlert = document.getElementById('promo-alert');
+const inputVoucher = document.getElementById('input-voucher');
+const btnKlaimVoucher = document.getElementById('btn-klaim-voucher');
 
 
 // ==========================================
@@ -85,10 +88,10 @@ function cekPromoOtomatis() {
     const teksPromo = document.getElementById('promo-text');
     
     // TODO MAHASISWA: Buat logika IF/ELSE. 
-    // Jika totalKeranjang LEBIH DARI Rp 2.000.000, berikan pesan diskon.
+    // Jika totalKeranjang LEBIH DARI Rp 1.000.000, berikan pesan diskon.
     // Jika tidak, hilangkan pesan diskon/beri pesan upselling.
 
-    if (totalKeranjang > 2000000) {
+    if (totalKeranjang > 1000000000) {
         // Tampilkan peringatan promo
         promoAlert.classList.remove('d-none');
         promoAlert.classList.replace('alert-info', 'alert-success');
@@ -97,9 +100,32 @@ function cekPromoOtomatis() {
         // Sembunyikan peringatan jika total turun (opsional untuk keranjang dinamis)
         // Untuk saat ini, kita beri dorongan upselling
         promoAlert.classList.remove('d-none');
-        teksPromo.textContent = `Tambah Rp ${(2000000 - totalKeranjang).toLocaleString('id-ID')} lagi untuk dapat Diskon 10%!`;
+        promoAlert.classList.replace('alert-success', 'alert-info');
+        teksPromo.textContent = `Tambah Rp ${(1000000000 - totalKeranjang).toLocaleString('id-ID')} lagi untuk dapat Diskon 10%!`;
     }
 }
+
+
+// ==========================================
+// TUGAS 3.5: VOUCHER SEDERHANA
+// ==========================================
+btnKlaimVoucher.addEventListener('click', function() {
+    const kodeVoucher = inputVoucher.value.trim().toUpperCase();
+    const teksPromo = document.getElementById('promo-text');
+
+    if (kodeVoucher === 'DISKON20') {
+        voucher20Aktif = true;
+        promoAlert.classList.remove('d-none');
+        promoAlert.classList.remove('alert-info');
+        promoAlert.classList.add('alert-success');
+        teksPromo.textContent = 'Voucher DISKON20 berhasil diklaim. Diskon 20% aktif saat checkout.';
+    } else {
+        promoAlert.classList.remove('d-none');
+        promoAlert.classList.remove('alert-success');
+        promoAlert.classList.add('alert-info');
+        teksPromo.textContent = 'Kode voucher salah. Coba lagi pakai DISKON20.';
+    }
+});
 
 
 // ==========================================
@@ -109,10 +135,18 @@ btnCheckout.addEventListener('click', function() {
     // Feedback visual seketika untuk meredakan kecemasan pengguna (DOM Manipulation)
     btnCheckout.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses Pesanan...';
     btnCheckout.classList.replace('btn-primary', 'btn-success');
+
+    let totalAkhir = totalKeranjang;
+    if (totalKeranjang > 1000000000) {
+        totalAkhir = totalAkhir * 0.9;
+    }
+    if (voucher20Aktif) {
+        totalAkhir = totalAkhir * 0.8;
+    }
     
     // Simulasi jeda server (nanti akan diganti dengan request CodeIgniter)
     setTimeout(() => {
-        alert(`Transaksi Berhasil!\nTotal Pembayaran: Rp ${totalKeranjang.toLocaleString('id-ID')}\nTerima kasih telah berbelanja.`);
+        alert(`Transaksi Berhasil!\nTotal Pembayaran: Rp ${Math.round(totalAkhir).toLocaleString('id-ID')}\nTerima kasih telah berbelanja.`);
         
         // Reset aplikasi setelah transaksi selesai
         location.reload(); 
